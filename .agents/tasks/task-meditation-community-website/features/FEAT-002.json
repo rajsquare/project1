@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Build all website sections as a complete single-page experience: Hero with Three.js ambient background, Upcoming Events, Past Gatherings, Philosophy, Testimonials, RSVP Modal, Navigation, Footer, smooth scrolling, custom cursor, and all motion/interaction design.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create src/components/SmoothScroll.tsx - A client component wrapper that initializes Lenis smooth scrolling. Should integrate with GSAP ScrollTrigger for scroll-linked animations. Wrap the entire page content.",
     "Create src/components/CustomCursor.tsx - A client component that renders a custom cursor (small dot + larger circle follower) with magnetic hover effects on interactive elements. Hide on mobile. Use Framer Motion for smooth following.",

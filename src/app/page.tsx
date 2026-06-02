@@ -1,10 +1,48 @@
+"use client";
+
+import { useState } from "react";
+import SmoothScroll from "@/components/SmoothScroll";
+import CustomCursor from "@/components/CustomCursor";
+import Navigation from "@/components/Navigation";
+import Hero from "@/components/Hero";
+import UpcomingEvents from "@/components/UpcomingEvents";
+import PastGatherings from "@/components/PastGatherings";
+import Philosophy from "@/components/Philosophy";
+import Testimonials from "@/components/Testimonials";
+import RSVPModal from "@/components/RSVPModal";
+import Footer from "@/components/Footer";
+
 export default function Home() {
+  const [isRSVPOpen, setIsRSVPOpen] = useState(false);
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+
+  const handleRSVP = (eventId: string) => {
+    setSelectedEventId(eventId);
+    setIsRSVPOpen(true);
+  };
+
+  const handleCloseRSVP = () => {
+    setIsRSVPOpen(false);
+    setSelectedEventId(null);
+  };
+
   return (
-    <main className="flex flex-1 flex-col items-center justify-center">
-      <h1 className="font-heading text-5xl text-ivory">Stillness Collective</h1>
-      <p className="mt-4 font-body text-stone">
-        Premium meditation experiences in extraordinary spaces.
-      </p>
-    </main>
+    <SmoothScroll>
+      <CustomCursor />
+      <Navigation />
+      <main>
+        <Hero />
+        <UpcomingEvents onRSVP={handleRSVP} />
+        <PastGatherings />
+        <Philosophy />
+        <Testimonials />
+      </main>
+      <Footer />
+      <RSVPModal
+        isOpen={isRSVPOpen}
+        onClose={handleCloseRSVP}
+        selectedEventId={selectedEventId}
+      />
+    </SmoothScroll>
   );
 }
