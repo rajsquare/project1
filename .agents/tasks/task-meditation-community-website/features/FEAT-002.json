@@ -1,0 +1,42 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Build all website sections as a complete single-page experience: Hero with Three.js ambient background, Upcoming Events, Past Gatherings, Philosophy, Testimonials, RSVP Modal, Navigation, Footer, smooth scrolling, custom cursor, and all motion/interaction design.",
+  "status": "pending",
+  "steps": [
+    "Create src/components/SmoothScroll.tsx - A client component wrapper that initializes Lenis smooth scrolling. Should integrate with GSAP ScrollTrigger for scroll-linked animations. Wrap the entire page content.",
+    "Create src/components/CustomCursor.tsx - A client component that renders a custom cursor (small dot + larger circle follower) with magnetic hover effects on interactive elements. Hide on mobile. Use Framer Motion for smooth following.",
+    "Create src/components/ThreeBackground.tsx - A client component using React Three Fiber. Render subtle floating particles (100-200 small spheres) with soft volumetric light effect. Particles should gently float and respond subtly to mouse position. Use warm ivory/gold colors on dark background. Keep performance optimized.",
+    "Create src/components/Navigation.tsx - Fixed top navigation with brand name on left, minimal nav links (Sessions, Gatherings, Philosophy) on right. Transparent background that becomes semi-opaque on scroll. Elegant hover underline animations. Mobile hamburger menu with full-screen overlay.",
+    "Create src/components/Hero.tsx - Full-screen section with ThreeBackground behind. Centered large headline 'Stillness Is a Practice.' using Cormorant Garamond at massive size. Subtitle text below. Two CTAs: 'View Upcoming Sessions' (primary - gold outlined button) and 'Explore Past Gatherings' (secondary - text link with arrow). Text should animate in with staggered reveal on load. Scroll indicator at bottom.",
+    "Create src/components/UpcomingEvents.tsx - Section displaying upcoming events from data. Layout: large section title with editorial spacing, then events displayed in a sophisticated layout (not card grid). Each event shows title (large), date, location, available seats indicator, duration, and RSVP button. Subtle hover interactions - slight scale, shadow shift. RSVP button triggers the modal. Use Framer Motion for scroll-triggered entrance animations.",
+    "Create src/components/PastGatherings.tsx - Visual archive section. Large immersive image placeholders (gradient color blocks suggesting photography - use warm tones). Beautiful asymmetric grid layout. Each gathering shows title, date, attendance count, and a short testimonial quote. Scroll-triggered reveals with stagger.",
+    "Create src/components/Philosophy.tsx - Editorial layout section. Large quotes with massive typography. Generous whitespace. Explain the meditation approach in 3-4 short paragraphs with scroll-reveal animations. Use alternating left/right alignment for visual interest. Include a large pull quote.",
+    "Create src/components/Testimonials.tsx - Designed like editorial magazine excerpts. Large quotation marks as decorative elements. Each testimonial has the quote in large italic Cormorant Garamond, with name and context below. Horizontal scroll or stacked with generous spacing. Scroll-triggered entrance.",
+    "Create src/components/RSVPModal.tsx - Premium modal overlay triggered by RSVP buttons. Elegant form with: name (required), email (required), phone (optional), event selection. Beautiful input styling with subtle focus animations. Submit button with loading state. Success confirmation with a gentle checkmark animation. Close with X or backdrop click. Use Framer Motion AnimatePresence for enter/exit.",
+    "Create src/components/Footer.tsx - Minimal, elegant footer with brand name, brief tagline, navigation links, and copyright. Warm ivory on charcoal.",
+    "Create src/components/TextReveal.tsx - Reusable component that reveals text with a clip/mask animation on scroll using Framer Motion's useInView.",
+    "Create src/components/SectionTransition.tsx - Reusable wrapper that adds fade-up entrance animation when section enters viewport.",
+    "Wire everything together in src/app/page.tsx - Import all sections and compose them in order: Hero, Upcoming Events, Past Gatherings, Philosophy, Testimonials, Footer. Wrap in SmoothScroll. Include CustomCursor. Include RSVP Modal with React state management for open/close and selected event.",
+    "Update src/app/layout.tsx to include proper metadata, Open Graph tags, and ensure the noise/grain overlay is applied globally.",
+    "Add responsive styles throughout - ensure all components look premium on mobile (stack layouts, adjust typography scale, hide cursor on touch, adjust spacing).",
+    "Verify the complete build passes with npm run build."
+  ],
+  "acceptance_criteria": [
+    "npm run build completes without errors",
+    "All sections render: Hero, Upcoming Events, Past Gatherings, Philosophy, Testimonials, Footer",
+    "Three.js background renders floating particles in the hero",
+    "Smooth scrolling is active via Lenis",
+    "RSVP modal opens when clicking RSVP buttons and collects form data",
+    "Scroll-triggered animations are present on all sections",
+    "Custom cursor is visible on desktop",
+    "Navigation is fixed and becomes opaque on scroll",
+    "Mobile responsive layout works across all sections",
+    "Brand colors and typography are consistently applied"
+  ],
+  "verification": [
+    "cd /projects/sandbox/project1 && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

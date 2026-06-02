@@ -1,0 +1,7 @@
+{
+  "task_id": "task-meditation-community-website",
+  "task_description": "Build a premium meditation and consciousness community website as a single-page Next.js experience with Three.js ambient visuals, smooth scrolling, scroll-linked animations, RSVP functionality, and sophisticated motion design. Brand positioning: modern, spiritual, premium, calm, powerful.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

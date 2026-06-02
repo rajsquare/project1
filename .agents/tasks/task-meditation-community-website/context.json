@@ -1,0 +1,32 @@
+{
+  "project_type": "Next.js App Router premium meditation community website",
+  "language": "TypeScript",
+  "build_system": "Next.js with npm, Tailwind CSS for styling",
+  "test_framework": "Next.js built-in build validation",
+  "build_command": "cd /projects/sandbox/project1 && npm run build",
+  "test_command": "cd /projects/sandbox/project1 && npm run build",
+  "verification_instructions": "1. Run npm run build to ensure no TypeScript or build errors. 2. Verify all pages compile successfully.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "1. Initialize Next.js project with create-next-app. 2. Install additional dependencies: framer-motion, gsap, @studio-freight/lenis, three, @react-three/fiber, @react-three/drei.",
+  "environment_constraints": "OPEN_INTERNET - full network access available. Node.js v22 available via nvm.",
+  "contribution_requirements": "Greenfield project - no existing contribution requirements.",
+  "key_patterns": "Next.js App Router with TypeScript, Tailwind CSS utility classes, React Server Components where possible, client components for interactivity, Framer Motion for animations, GSAP for scroll-linked effects, Three.js via React Three Fiber for ambient backgrounds.",
+  "relevant_files": [
+    "src/app/page.tsx",
+    "src/app/layout.tsx",
+    "src/components/Hero.tsx",
+    "src/components/UpcomingEvents.tsx",
+    "src/components/PastGatherings.tsx",
+    "src/components/Philosophy.tsx",
+    "src/components/Testimonials.tsx",
+    "src/components/RSVPModal.tsx",
+    "src/components/ThreeBackground.tsx",
+    "src/components/Navigation.tsx",
+    "src/components/Footer.tsx",
+    "src/components/SmoothScroll.tsx",
+    "src/components/CustomCursor.tsx",
+    "src/data/events.ts",
+    "tailwind.config.ts"
+  ],
+  "directory_structure": "src/app/ - Next.js App Router pages and layouts. src/components/ - React components for each section. src/data/ - Static event data and testimonials. public/ - Static assets."
+}

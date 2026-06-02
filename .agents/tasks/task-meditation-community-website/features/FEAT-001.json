@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Initialize Next.js project with all required dependencies, configure Tailwind CSS with the brand color palette, set up Google Fonts (Cormorant Garamond), configure base layout with global styles, and create the project structure.",
+  "status": "in_progress",
+  "steps": [
+    "Initialize a Next.js project in /projects/sandbox/project1 using create-next-app with TypeScript, Tailwind CSS, App Router, and src/ directory enabled. Use --yes flag to accept defaults.",
+    "Install additional dependencies: framer-motion, gsap, @studio-freight/lenis (or lenis), three, @react-three/fiber, @react-three/drei, @types/three.",
+    "Configure tailwind.config.ts with the brand color palette: ivory (#F6F3EE), charcoal (#111111), gold (#B59A68), stone (#D8D2CA), fog (#EAE7E2). Extend the font families for heading (Cormorant Garamond) and body (system sans-serif stack as fallback for General Sans).",
+    "Set up src/app/layout.tsx with: Google Fonts import for Cormorant Garamond (weights 300-700), meta tags for SEO, base HTML structure with dark charcoal background, and font CSS variables.",
+    "Create src/app/globals.css with: Tailwind directives, CSS custom properties for colors and fonts, smooth scroll behavior, custom selection colors, grain/noise texture overlay using CSS, base typography styles.",
+    "Create the directory structure: src/components/, src/data/, src/lib/ for utilities.",
+    "Create src/data/events.ts with sample data for 4 upcoming events and 4 past events. Each event should have: id, title, date, location, availableSeats, totalSeats, duration, description, type (upcoming/past), attendance (for past), and testimonial quotes (for past).",
+    "Create src/data/testimonials.ts with 5 premium testimonials including name, role, quote, and event attended.",
+    "Verify the project builds successfully with npm run build."
+  ],
+  "acceptance_criteria": [
+    "npm run build completes without errors",
+    "Tailwind config includes all brand colors",
+    "Google Fonts Cormorant Garamond is loaded in the layout",
+    "Sample event data exists with both upcoming and past events",
+    "Project uses App Router with src/ directory structure"
+  ],
+  "verification": [
+    "cd /projects/sandbox/project1 && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
