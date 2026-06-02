@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 function Particles() {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
+  const dummyRef = useRef(new THREE.Object3D());
   const count = 150;
 
   const particles = useMemo(() => {
@@ -30,7 +31,7 @@ function Particles() {
   useFrame(({ clock }) => {
     if (!meshRef.current) return;
     const time = clock.getElapsedTime();
-    const dummy = new THREE.Object3D();
+    const dummy = dummyRef.current;
 
     for (let i = 0; i < count; i++) {
       const { x, y, z } = particles.positions[i];
@@ -50,18 +51,14 @@ function Particles() {
     meshRef.current.instanceMatrix.needsUpdate = true;
   });
 
-  useMemo(() => {
+  useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       mouseRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
       mouseRef.current.y = -(e.clientY / window.innerHeight - 0.5) * 2;
     };
-    if (typeof window !== "undefined") {
-      window.addEventListener("mousemove", handleMouseMove);
-    }
+    window.addEventListener("mousemove", handleMouseMove);
     return () => {
-      if (typeof window !== "undefined") {
-        window.removeEventListener("mousemove", handleMouseMove);
-      }
+      window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { upcomingEvents } from "@/data/events";
 
@@ -23,6 +23,33 @@ export default function RSVPModal({
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const firstInputRef = useRef<HTMLSelectElement>(null);
+
+  useEffect(() => {
+    if (selectedEventId) {
+      setFormState((prev) => ({ ...prev, eventId: selectedEventId }));
+    }
+  }, [selectedEventId]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    // Auto-focus the first input when modal opens
+    setTimeout(() => {
+      firstInputRef.current?.focus();
+    }, 100);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,6 +94,9 @@ export default function RSVPModal({
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
             transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="relative w-full max-w-md border border-stone/20 bg-charcoal p-8 md:p-10"
+            role="dialog"
+            aria-modal="true"
+            aria-label="RSVP reservation"
           >
             {/* Close button */}
             <button
@@ -95,6 +125,7 @@ export default function RSVPModal({
                       Event
                     </label>
                     <select
+                      ref={firstInputRef}
                       value={formState.eventId || selectedEventId || ""}
                       onChange={(e) =>
                         setFormState({ ...formState, eventId: e.target.value })
